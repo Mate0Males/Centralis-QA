@@ -52,3 +52,4 @@ Thumbs.db
 *.iml
 .vscode/*
 !.vscode/launch.json
+.turbo/

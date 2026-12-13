@@ -47,4 +47,4 @@ infra/data/
 Thumbs.db
 .idea/
 *.iml
-.vscode/
+.vscode/.turbo/

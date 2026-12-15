@@ -2,14 +2,21 @@
  * Normalizes the API base URL. The client adds the "/api/..." paths itself, so a
  * trailing "/api" or "/api/v1" (used in some templates) and trailing slashes are removed.
  */
-export const normalizeApiUrl = (raw: string | undefined): string =>
-  (raw ?? '')
-    .trim()
-    .replace(/\/+$/, '')
-    .replace(/\/api(\/v\d+)?$/, '')
-    .replace(/\/+$/, '');
+const stripTrailingSlashes = (value: string): string => {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === '/') {
+    end--;
+  }
+  return value.slice(0, end);
+};
 
-const trimSlashes = (raw: string | undefined): string => (raw ?? '').trim().replace(/\/+$/, '');
+export const normalizeApiUrl = (raw: string | undefined): string => {
+  const cleaned = stripTrailingSlashes((raw ?? '').trim());
+  const withoutApi = cleaned.replace(/\/api(?:\/v\d{1,3})?$/, '');
+  return stripTrailingSlashes(withoutApi);
+};
+
+const trimSlashes = (raw: string | undefined): string => stripTrailingSlashes((raw ?? '').trim());
 
 /**
  * Runtime configuration, resolved at build time from VITE_* variables.
